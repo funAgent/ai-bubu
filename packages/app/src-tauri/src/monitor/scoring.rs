@@ -283,11 +283,11 @@ mod tests {
         let mut sm = MovementStateMachine::new();
 
         let high = make_result(ActivityLevel::ActiveHigh, false);
-        sm.update(&[high.clone()]);
+        sm.update(std::slice::from_ref(&high));
 
         sm.last_real_activity = Some(Instant::now() - ACTIVITY_COOLDOWN + Duration::from_secs(5));
 
-        sm.update(&[high]);
+        sm.update(std::slice::from_ref(&high));
         let elapsed = sm.last_real_activity.unwrap().elapsed();
         assert!(
             elapsed < Duration::from_secs(1),
@@ -317,11 +317,11 @@ mod tests {
         let high = make_result(ActivityLevel::ActiveHigh, false);
         let low = make_result(ActivityLevel::ActiveLow, false);
 
-        sm.update(&[high.clone()]);
-        let out = sm.update(&[low.clone()]);
+        sm.update(std::slice::from_ref(&high));
+        let out = sm.update(std::slice::from_ref(&low));
         assert_eq!(out.movement, Movement::Walk);
 
-        sm.update(&[high.clone()]);
+        sm.update(std::slice::from_ref(&high));
         let out = sm.update(&[low]);
         assert_eq!(out.movement, Movement::Walk);
         assert!(
