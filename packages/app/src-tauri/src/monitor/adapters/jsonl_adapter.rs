@@ -166,7 +166,7 @@ mod tests {
         std::thread::sleep(Duration::from_millis(50));
         fs::write(&f2, r#"{"x":2}"#).unwrap();
 
-        let (path, _) = find_latest_jsonl(&tmp.path().to_path_buf(), "*.jsonl").unwrap();
+        let (path, _) = find_latest_jsonl(tmp.path(), "*.jsonl").unwrap();
         assert_eq!(path, f2);
     }
 
@@ -176,7 +176,7 @@ mod tests {
         let f = tmp.path().join("session.jsonl");
         fs::write(&f, "data").unwrap();
 
-        let (_, mtime) = find_latest_jsonl(&tmp.path().to_path_buf(), "*.jsonl").unwrap();
+        let (_, mtime) = find_latest_jsonl(tmp.path(), "*.jsonl").unwrap();
         let elapsed = SystemTime::now().duration_since(mtime).unwrap();
         assert!(elapsed.as_secs() < 5, "mtime should be very recent");
     }
@@ -184,7 +184,7 @@ mod tests {
     #[test]
     fn find_latest_jsonl_none_for_empty_dir() {
         let tmp = TempDir::new().unwrap();
-        let result = find_latest_jsonl(&tmp.path().to_path_buf(), "*.jsonl");
+        let result = find_latest_jsonl(tmp.path(), "*.jsonl");
         assert!(result.is_none());
     }
 
@@ -201,7 +201,7 @@ mod tests {
         let f_deep = sub.join("deep.jsonl");
         fs::write(&f_deep, "new").unwrap();
 
-        let (path, _) = find_latest_jsonl(&tmp.path().to_path_buf(), "*.jsonl").unwrap();
+        let (path, _) = find_latest_jsonl(tmp.path(), "*.jsonl").unwrap();
         assert_eq!(path, f_deep);
     }
 
@@ -211,7 +211,7 @@ mod tests {
         fs::write(tmp.path().join("data.txt"), "not jsonl").unwrap();
         fs::write(tmp.path().join("session.jsonl"), "jsonl").unwrap();
 
-        let (path, _) = find_latest_jsonl(&tmp.path().to_path_buf(), "*.jsonl").unwrap();
+        let (path, _) = find_latest_jsonl(tmp.path(), "*.jsonl").unwrap();
         assert!(path.extension().unwrap() == "jsonl");
     }
 
@@ -222,7 +222,7 @@ mod tests {
         let padding = "x".repeat(100_000);
         fs::write(&f, &padding).unwrap();
 
-        let (path, mtime) = find_latest_jsonl(&tmp.path().to_path_buf(), "*.jsonl").unwrap();
+        let (path, mtime) = find_latest_jsonl(tmp.path(), "*.jsonl").unwrap();
         assert_eq!(path, f);
         let elapsed = SystemTime::now().duration_since(mtime).unwrap();
         assert!(elapsed.as_secs() < 5);
