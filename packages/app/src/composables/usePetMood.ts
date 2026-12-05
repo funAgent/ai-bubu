@@ -1,5 +1,6 @@
 import { watch, onMounted, onUnmounted } from 'vue'
 import { usePetStore } from '@/stores/pet'
+import { energyTier } from '@/utils/energy'
 
 const IS_DEV = import.meta.env.DEV
 const SLEEPY_THRESHOLD_MS = IS_DEV ? 30 * 1000 : 10 * 60 * 1000
@@ -42,7 +43,9 @@ export function usePetMood() {
 
     if (petStore.movementState === 'idle' && idleSince) {
       const elapsed = Date.now() - idleSince
-      if (elapsed >= SLEEPY_THRESHOLD_MS) {
+      // #74 健康循环：精力不足时提前犯困——用户休息不足，宠物也犯困
+      const lowEnergy = energyTier(petStore.energy) !== 'normal'
+      if (elapsed >= SLEEPY_THRESHOLD_MS || lowEnergy) {
         petStore.setMood('sleepy')
         return
       }

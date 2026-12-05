@@ -38,6 +38,15 @@ export const REACTION_RULES: Record<
     cooldown: 120_000,
     duration: 2000,
   },
+  sit_too_long: {
+    interaction: 'react_sit',
+    animation: 'react_sit',
+    // lowest priority: never displaces work events or direct interactions;
+    // mirrors the Rust-side 30-min cooldown as a bridge safety net
+    priority: 0,
+    cooldown: 30 * 60_000,
+    duration: 2400,
+  },
 }
 
 /** Treat the event bridge as an untrusted boundary; unknown/malformed events are a no-op. */

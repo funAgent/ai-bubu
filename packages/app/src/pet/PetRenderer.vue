@@ -51,6 +51,8 @@ const rendererClasses = computed(() => ({
     !suppressInteract.value && !reactionAnimation.value && animState.value === 'react_start',
   'react-multi':
     !suppressInteract.value && !reactionAnimation.value && animState.value === 'react_multi',
+  'react-sit':
+    !suppressInteract.value && !reactionAnimation.value && animState.value === 'react_sit',
 }))
 </script>
 
@@ -236,6 +238,26 @@ const rendererClasses = computed(() => ({
   }
   75% {
     transform: translate(2px, -3px) rotate(3deg);
+  }
+}
+
+/* Sedentary nudge (#74): slow drowsy droop, no jump — the pet is dozing off. */
+.pet-renderer.react-sit {
+  animation: react-drowse 1.2s ease-in-out 2;
+  filter: saturate(0.85) brightness(0.97);
+  will-change: transform, filter;
+}
+
+@keyframes react-drowse {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  30% {
+    transform: translateY(2px) rotate(-2deg) scale(0.99);
+  }
+  60% {
+    transform: translateY(3px) rotate(2deg) scale(0.98);
   }
 }
 

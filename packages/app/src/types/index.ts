@@ -6,10 +6,10 @@ export type MovementState = 'sprint' | 'run' | 'walk' | 'idle'
 
 export type MoodState = 'sleepy' | 'excited' | 'happy' | 'normal'
 
-export type ReactionEvent = 'work_start' | 'multi_tool' | 'work_done'
-export type ReactionAnimation = 'react_start' | 'react_multi' | 'react_done'
+export type ReactionEvent = 'work_start' | 'multi_tool' | 'work_done' | 'sit_too_long'
+export type ReactionAnimation = 'react_start' | 'react_multi' | 'react_done' | 'react_sit'
 export type InteractionAnimation =
-  'pat' | 'poke' | 'celebrate' | 'wave' | 'react_start' | 'react_multi'
+  'pat' | 'poke' | 'celebrate' | 'wave' | 'react_start' | 'react_multi' | 'react_sit'
 
 export type PetAnimationState = MovementState | MoodState | InteractionAnimation
 

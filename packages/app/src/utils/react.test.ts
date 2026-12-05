@@ -34,6 +34,16 @@ describe('phase two event mapping', () => {
     )
   })
 
+  it('maps sit_too_long to the drowsy reaction', () => {
+    expect(
+      mapReactEventToInteraction({
+        event: 'sit_too_long',
+        provider: 'claude-code',
+        durationSecs: 3000,
+      }),
+    ).toBe('react_sit')
+  })
+
   it.each([
     null,
     [],
