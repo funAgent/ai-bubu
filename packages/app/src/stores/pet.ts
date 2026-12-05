@@ -16,6 +16,7 @@ const INTERACTION_DURATIONS: Record<InteractionAnimation, number> = {
   wave: 1500,
   react_start: REACTION_RULES.work_start.duration,
   react_multi: REACTION_RULES.multi_tool.duration,
+  react_sit: REACTION_RULES.sit_too_long.duration,
 }
 
 export const usePetStore = defineStore('pet', () => {
@@ -25,6 +26,8 @@ export const usePetStore = defineStore('pet', () => {
   const isDragging = ref(false)
 
   const moodState = ref<MoodState>('normal')
+  /** 宠物精力 0-100（#74 健康循环：干活消耗 / 休息恢复），逻辑在 usePetEnergy */
+  const energy = ref(100)
   const interactionState = ref<InteractionAnimation | null>(null)
   const interactionTick = ref(0)
   const reactionEvent = ref<ReactionEvent | null>(null)
@@ -48,6 +51,10 @@ export const usePetStore = defineStore('pet', () => {
 
   function setMood(mood: MoodState) {
     moodState.value = mood
+  }
+
+  function setEnergy(value: number) {
+    energy.value = value
   }
 
   function clearInteraction() {
@@ -109,6 +116,7 @@ export const usePetStore = defineStore('pet', () => {
     dailySteps,
     isDragging,
     moodState,
+    energy,
     interactionState,
     interactionTick,
     reactionEvent,
@@ -116,6 +124,7 @@ export const usePetStore = defineStore('pet', () => {
     resolvedAnimationState,
     setMovement,
     setMood,
+    setEnergy,
     playInteraction,
     playReaction,
     addSteps,

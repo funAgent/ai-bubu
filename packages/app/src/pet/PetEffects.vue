@@ -33,6 +33,7 @@ const INTERACTION_EMOJIS: Record<InteractionAnimation, string[]> = {
   wave: ['👋'],
   react_start: ['✨'],
   react_multi: ['⚡', '✨'],
+  react_sit: ['💤', '😴'],
 }
 
 function spawnParticles(action: InteractionAnimation) {

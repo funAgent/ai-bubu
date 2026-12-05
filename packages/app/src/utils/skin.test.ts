@@ -111,7 +111,7 @@ describe('resolveAnimation', () => {
 })
 
 describe('resolveReactionAnimation', () => {
-  it.each(['work_start', 'multi_tool', 'work_done'] as const)(
+  it.each(['work_start', 'multi_tool', 'work_done', 'sit_too_long'] as const)(
     'keeps the movement sprite for legacy skins on %s',
     (event) => {
       expect(
@@ -127,6 +127,7 @@ describe('resolveReactionAnimation', () => {
     ['work_start', 'react_start'],
     ['multi_tool', 'react_multi'],
     ['work_done', 'react_done'],
+    ['sit_too_long', 'react_sit'],
   ] as const)('selects optional %s clip', (event, key) => {
     const clip = { file: 'reaction.png', loop: false }
     expect(resolveReactionAnimation(event, makeManifest({ animations: { [key]: clip } }))).toEqual({

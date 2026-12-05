@@ -130,10 +130,10 @@ function reset() {
       <p role="status">{{ result }}</p>
     </section>
     <footer>
-      <p>优先级：手动互动 → 完成 → 多工具 → 开工。冷却：15 / 30 / 120 秒。</p>
+      <p>优先级：手动互动 → 完成 → 多工具 → 开工 → 久坐。冷却：15 / 30 / 120 秒 / 30 分钟。</p>
       <p>
         当前 {{ skin.currentManifest.name }} 使用原有运动帧与 CSS 反应。可选反应帧：react_start /
-        react_multi / react_done。
+        react_multi / react_done / react_sit。
       </p>
     </footer>
   </main>
