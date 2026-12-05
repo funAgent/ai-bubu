@@ -590,6 +590,65 @@ mod tests {
     use super::*;
     use tempfile::TempDir;
 
+    /// Round-trip guard for the zip crate major line: extract_zip had no
+    /// coverage before the 2.x -> 9.x bump.
+    #[test]
+    fn extract_zip_roundtrip() {
+        use std::io::Write;
+        use zip::write::SimpleFileOptions;
+        use zip::ZipWriter;
+
+        let tmp = TempDir::new().unwrap();
+        let zip_path = tmp.path().join("skin.zip");
+        let file = fs::File::create(&zip_path).unwrap();
+        let mut writer = ZipWriter::new(file);
+        let options =
+            SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
+
+        writer.start_file("skin.json", options).unwrap();
+        writer.write_all(b"{ \"name\": \"zip9\" }").unwrap();
+        writer.start_file("sub/pet.png", options).unwrap();
+        writer.write_all(b"fake png").unwrap();
+        writer.finish().unwrap();
+
+        let dest = tmp.path().join("out");
+        fs::create_dir_all(&dest).unwrap();
+        extract_zip(&zip_path, &dest).unwrap();
+
+        assert_eq!(
+            fs::read_to_string(dest.join("skin.json")).unwrap(),
+            "{ \"name\": \"zip9\" }"
+        );
+        assert_eq!(
+            fs::read_to_string(dest.join("sub/pet.png")).unwrap(),
+            "fake png"
+        );
+    }
+
+    #[test]
+    fn extract_zip_rejects_too_many_entries() {
+        use std::io::Write;
+        use zip::write::SimpleFileOptions;
+        use zip::ZipWriter;
+
+        let tmp = TempDir::new().unwrap();
+        let zip_path = tmp.path().join("bomb.zip");
+        let file = fs::File::create(&zip_path).unwrap();
+        let mut writer = ZipWriter::new(file);
+        let options = SimpleFileOptions::default();
+
+        for i in 0..=MAX_ZIP_FILES {
+            writer.start_file(format!("f{i}.txt"), options).unwrap();
+            writer.write_all(b"x").unwrap();
+        }
+        writer.finish().unwrap();
+
+        let dest = tmp.path().join("out");
+        fs::create_dir_all(&dest).unwrap();
+        let err = extract_zip(&zip_path, &dest).unwrap_err();
+        assert!(err.contains("过多条目"), "unexpected error: {err}");
+    }
+
     fn write_valid_skin(dir: &Path) {
         fs::write(dir.join("idle.png"), b"fake png").unwrap();
         fs::write(dir.join("pet.png"), b"fake avatar").unwrap();
