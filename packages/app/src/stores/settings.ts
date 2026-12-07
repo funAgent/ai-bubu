@@ -57,6 +57,7 @@ interface SavedSettings {
   nickname?: string
   showOverFullscreen?: boolean
   socialEnabled?: boolean
+  sitReminderEnabled?: boolean
 }
 
 function loadSaved(): SavedSettings {
@@ -70,17 +71,29 @@ function loadSaved(): SavedSettings {
       showOverFullscreen:
         typeof parsed.showOverFullscreen === 'boolean' ? parsed.showOverFullscreen : undefined,
       socialEnabled: typeof parsed.socialEnabled === 'boolean' ? parsed.socialEnabled : undefined,
+      sitReminderEnabled:
+        typeof parsed.sitReminderEnabled === 'boolean' ? parsed.sitReminderEnabled : undefined,
     }
   } catch {
     return {}
   }
 }
 
-function saveSettings(nick: string, overFullscreen: boolean, social: boolean) {
+function saveSettings(
+  nick: string,
+  overFullscreen: boolean,
+  social: boolean,
+  sitReminder: boolean,
+) {
   try {
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ nickname: nick, showOverFullscreen: overFullscreen, socialEnabled: social }),
+      JSON.stringify({
+        nickname: nick,
+        showOverFullscreen: overFullscreen,
+        socialEnabled: social,
+        sitReminderEnabled: sitReminder,
+      }),
     )
   } catch {
     /* noop */
@@ -115,10 +128,17 @@ export const useSettingsStore = defineStore('settings', () => {
   const nickname = ref(saved.nickname || pickRandomNickname())
   const showOverFullscreen = ref(saved.showOverFullscreen ?? true)
   const socialEnabled = ref(saved.socialEnabled ?? false)
+  /** #182 久坐系统通知：默认关，开启后 sit_too_long 事件附带系统通知 */
+  const sitReminderEnabled = ref(saved.sitReminderEnabled ?? false)
   const theme = ref<ThemeMode>(loadTheme())
 
   if (!saved.nickname) {
-    saveSettings(nickname.value, showOverFullscreen.value, socialEnabled.value)
+    saveSettings(
+      nickname.value,
+      showOverFullscreen.value,
+      socialEnabled.value,
+      sitReminderEnabled.value,
+    )
   }
 
   watch(currentSkinId, (id) => {
@@ -143,12 +163,17 @@ export const useSettingsStore = defineStore('settings', () => {
     }
   }
 
-  watch([nickname, showOverFullscreen, socialEnabled], () => {
+  watch([nickname, showOverFullscreen, socialEnabled, sitReminderEnabled], () => {
     persistUserFields()
   })
 
   function persistUserFields() {
-    saveSettings(nickname.value, showOverFullscreen.value, socialEnabled.value)
+    saveSettings(
+      nickname.value,
+      showOverFullscreen.value,
+      socialEnabled.value,
+      sitReminderEnabled.value,
+    )
   }
 
   return {
@@ -156,6 +181,7 @@ export const useSettingsStore = defineStore('settings', () => {
     nickname,
     showOverFullscreen,
     socialEnabled,
+    sitReminderEnabled,
     theme,
     syncSkinId,
     persistUserFields,

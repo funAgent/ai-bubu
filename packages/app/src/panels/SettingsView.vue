@@ -130,6 +130,21 @@ async function toggleShowOverFullscreen() {
           <span class="toggle-thumb"></span>
         </button>
       </div>
+      <div class="form-group row">
+        <div>
+          <label class="form-label">{{ t('settingsSitReminder') }}</label>
+          <p class="form-hint">{{ t('settingsSitReminderHint') }}</p>
+        </div>
+        <button
+          class="toggle"
+          :class="{ on: settings.sitReminderEnabled }"
+          role="switch"
+          :aria-checked="settings.sitReminderEnabled"
+          @click="settings.sitReminderEnabled = !settings.sitReminderEnabled"
+        >
+          <span class="toggle-thumb"></span>
+        </button>
+      </div>
     </div>
 
     <div class="form-section">
