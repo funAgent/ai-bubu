@@ -1,0 +1,24 @@
+[meta]
+id = "antigravity-cli"
+name = "Antigravity CLI"
+category = "cli"
+priority = 8
+
+[detect]
+adapter = "file_mtime"
+[detect.paths]
+macos = "${HOME}/.gemini/antigravity-cli/"
+linux = "${HOME}/.gemini/antigravity-cli/"
+windows = "${HOME}/.gemini/antigravity-cli/"
+
+[activity]
+adapter = "file_mtime"
+[activity.file_mtime]
+# Directory-level watch: session subpaths are not yet documented, and the
+# official docs only confirm ~/.gemini/antigravity-cli/ as the data root
+# (settings.json / keybindings.json). Narrow once real-world paths are known.
+watch_pattern = "**"
+
+[process_fallback]
+enabled = true
+names = ["agy"]
