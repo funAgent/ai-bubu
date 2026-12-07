@@ -14,6 +14,7 @@ import { useStepCounter } from './composables/useStepCounter'
 import { useSocial } from './composables/useSocial'
 import { usePetMood } from './composables/usePetMood'
 import { usePetEnergy } from './composables/usePetEnergy'
+import { useSitReminder } from './composables/useSitReminder'
 import { useTrayIcon } from './composables/useTrayIcon'
 import { useWindowSize } from './composables/useWindowSize'
 import { useI18n } from './composables/useI18n'
@@ -38,6 +39,7 @@ useStepCounter()
 useSocial()
 usePetMood()
 usePetEnergy()
+useSitReminder()
 const skinStore = useSkinStore()
 const petStore = usePetStore()
 skinStore.loadCatalog()
