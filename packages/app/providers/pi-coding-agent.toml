@@ -1,0 +1,25 @@
+[meta]
+id = "pi-coding-agent"
+name = "Pi Coding Agent"
+category = "cli"
+priority = 8
+
+[detect]
+adapter = "file_mtime"
+[detect.paths]
+macos = "${HOME}/.pi/"
+linux = "${HOME}/.pi/"
+windows = "${HOME}/.pi/"
+
+[activity]
+adapter = "file_mtime"
+[activity.file_mtime]
+# Directory-level watch: the data root ~/.pi/ is confirmed by pi.dev (AGENTS.md
+# loads from ~/.pi/agent/), but the exact session subpath is not documented.
+# Narrow once real-world paths are known.
+watch_pattern = "**"
+
+[process_fallback]
+# Deliberately disabled: the "pi" process name is too generic (contains-match
+# would false-positive on pip/pip3). Prefer under-reporting over false alarms.
+enabled = false
