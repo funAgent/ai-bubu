@@ -94,6 +94,18 @@
         "fps": 12,
         "startFrame": 0
       }
+    },
+    "react_sit": {
+      "file": "idle.png",
+      "loop": false,
+      "sprite": {
+        "frameWidth": 44,
+        "frameHeight": 31,
+        "frameCount": 6,
+        "columns": 6,
+        "fps": 4,
+        "startFrame": 0
+      }
     }
   }
 }

@@ -94,6 +94,18 @@
         "fps": 12,
         "startFrame": 2
       }
+    },
+    "react_sit": {
+      "file": "skin.png",
+      "loop": false,
+      "sprite": {
+        "frameWidth": 128,
+        "frameHeight": 128,
+        "frameCount": 2,
+        "columns": 5,
+        "fps": 4,
+        "startFrame": 0
+      }
     }
   }
 }
