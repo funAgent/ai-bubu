@@ -156,6 +156,24 @@ parent_exclude = ["cursor", "code"]  # optional: skip if parent matches
 | `${APP_SUPPORT}` | macOS: `~/Library/Application Support`, Linux: `~/.config`, Windows: `%APPDATA%` |
 | `${APPDATA}`     | Windows `%APPDATA%`                                                              |
 
+## Built-in Providers
+
+The 11 built-in configs live alongside this guide — useful as reference templates when adding a new tool:
+
+| Provider          | Adapter      | Signal source                                  |
+| ----------------- | ------------ | ---------------------------------------------- |
+| `cursor`          | `sqlite`     | IDE `state.vscdb` Composer statuses            |
+| `cursor-cli`      | `file_mtime` | `~/.cursor/agent-cli-state.json`               |
+| `claude-code`     | `jsonl`      | `~/.claude/projects/**` session logs           |
+| `codex-cli`       | `jsonl`      | `rollout-*.jsonl` session logs                 |
+| `opencode`        | `jsonl`      | `~/.local/state/opencode/` logs                |
+| `trae`            | `process`    | Process CPU usage                              |
+| `gemini-cli`      | `file_mtime` | `~/.gemini/tmp/**`                             |
+| `openclaw`        | `file_mtime` | `~/.openclaw/agents/*/sessions/*`              |
+| `antigravity`     | `file_mtime` | IDE `User/globalStorage/*` (encrypted store)   |
+| `antigravity-cli` | `file_mtime` | `~/.gemini/antigravity-cli/**` + `agy` process |
+| `pi-coding-agent` | `file_mtime` | `~/.pi/**`                                     |
+
 ## Adding a New Provider
 
 ### Step 1: Identify the detection method

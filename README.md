@@ -19,7 +19,7 @@ https://github.com/user-attachments/assets/2b42508f-95e7-4a6b-b0eb-02efa23425c5
 
 ## What is it?
 
-AIbubu is a desktop pet app that monitors your usage of AI coding tools like Cursor, Claude Code, Codex, OpenCode, Trae, and quantifies your "coding activity" into steps — the more active you are, the faster your pet runs. <img src="packages/site/public/pet/together.gif" width="48" />
+AIbubu is a desktop pet app that monitors your usage of AI coding tools — Cursor, Claude Code, Codex CLI, OpenCode, Trae, Gemini CLI, OpenClaw, Antigravity, Cursor CLI, Antigravity CLI, Pi, and more — and quantifies your "coding activity" into steps: the more active you are, the faster your pet runs. <img src="packages/site/public/pet/together.gif" width="48" />
 
 - **Idle** — you're slacking off
 - **Walk** — you're coding at a gentle pace
@@ -37,10 +37,16 @@ AIbubu is a desktop pet app that monitors your usage of AI coding tools like Cur
 AIbubu monitors your AI coding tools in real-time through a pluggable adapter system — no hooks to install, no config to change. It reads existing local data (databases, logs, process info) passively.
 
 - **Cursor** — polls the local SQLite database (`state.vscdb`), maps Composer statuses like `generating` / `streaming` to high activity
+- **Cursor CLI** — watches the CLI-specific state file `~/.cursor/agent-cli-state.json`
 - **Claude Code** — parses JSONL session logs under `~/.claude/projects/`
 - **Codex CLI** — parses `rollout-*.jsonl` session logs
 - **OpenCode** — parses JSONL session logs under `~/.local/state/opencode/`
 - **Trae** — monitors process CPU usage
+- **Gemini CLI** — file-mtime monitoring under `~/.gemini/` (kept for existing users; upstream has retired the CLI)
+- **OpenClaw** — file-mtime monitoring of agent session directories under `~/.openclaw/`
+- **Antigravity** — file-mtime monitoring of the IDE's global storage (encrypted store, mtime as the activity signal)
+- **Antigravity CLI** — file-mtime monitoring under `~/.gemini/antigravity-cli/`, plus the `agy` process as fallback
+- **Pi Coding Agent** — file-mtime monitoring under `~/.pi/`
 - **Process fallback** — when the primary adapter finds nothing, each provider can fall back to process-level CPU detection automatically
 - **Multi-tool boost** — using multiple AI tools simultaneously accelerates your pet's progression (2 tools ×1.8, 3+ tools ×2.5 speed multiplier)
 - **Extensible** — add support for any tool by writing a TOML config file; 5 adapter types available (`sqlite` / `jsonl` / `process` / `file_mtime` / `vscode_ext`)
@@ -73,6 +79,28 @@ A **45-second cooldown bridge** keeps the pet moving during brief gaps between a
 - **Hold & drag** — grab the pet and drag it anywhere on screen (150ms hold threshold to distinguish from clicks)
 - **Right-click** — open the social panel
 - **Hover tooltip** — "Hold to drag" / "Click to interact · Right-click for menu"
+
+### Realtime Reactions
+
+Edge-triggered reactions layered on top of movement — the pet responds to what your AI tools are doing right now:
+
+|  Event   | Trigger                                         | Reaction                                                    |
+| :------: | :---------------------------------------------- | :---------------------------------------------------------- |
+| 🚀 Start | First tool becomes active                       | Attention bounce                                            |
+| ⚡ Multi | 2+ tools working in parallel                    | Busy jiggle (×2 speed boost)                                |
+| 🎉 Done  | All tools quiet after 30s+ of work              | Celebration jump                                            |
+|  💤 Sit  | 50 min of continuous work (5-min gaps forgiven) | Drowsy sway + optional system notification (off by default) |
+
+Each event has its own cooldown (15s / 30s / 120s / 30min) and priority ordering; skins can define dedicated sprite frames for the reactions via optional `react_*` animation keys.
+
+### Health Loop
+
+Your pet's energy mirrors your work/rest rhythm — you rest, it rests:
+
+- **Activity drains energy** (−5 per 1000 steps, never below 10 so it never collapses)
+- **A real break recovers it** — 25+ minutes of continuous idle earns +10 every 5 minutes
+- **Low energy makes the idle pet drowsy early** (normal ≥70 / sleepy 30–70 / tired <30) via the mood system
+- **Sedentary nudge** — the 50-minute `sit` reaction can also fire a system notification, off by default, enabled in settings; permission-denied silently falls back to animation only
 
 ### Step Counter & Insights
 
