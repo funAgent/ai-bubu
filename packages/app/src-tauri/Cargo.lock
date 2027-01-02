@@ -3994,8 +3994,8 @@ dependencies = [
 
 [[package]]
 name = "tauri-nspanel"
-version = "2.1.1"
-source = "git+https://github.com/ahkohd/tauri-nspanel?branch=v2.1#3ffa93ed14e0f8e857e43619b4157f2a685d35a4"
+version = "2.1.3"
+source = "git+https://github.com/ahkohd/tauri-nspanel?branch=v2.1#6990077be81da5c319a63c62d922779e3021e7f4"
 dependencies = [
  "objc2",
  "objc2-app-kit",
